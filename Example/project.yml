@@ -60,3 +60,51 @@ targets:
         INFOPLIST_KEY_WKApplication: true
         INFOPLIST_KEY_WKWatchOnly: true
         TARGETED_DEVICE_FAMILY: "4"
+
+  # Only for the tests in the simulators.
+  TestHost:
+    type: application
+    supportedDestinations: [iOS, tvOS, visionOS]
+    sources:
+      - path: TestHost
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.fyre.mapkit.testhost
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        TARGETED_DEVICE_FAMILY: "1,2,3,7"
+        SUPPORTS_MACCATALYST: false
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: false
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: false
+
+  FyreMapKitTests:
+    type: bundle.unit-test
+    supportedDestinations: [iOS, tvOS, visionOS]
+    sources:
+      - path: ../Tests/FyreMapKitTests
+    dependencies:
+      - target: TestHost
+      - package: ExamplePages
+        product: TestLibraries
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.fyre.mapkit.tests
+        TARGETED_DEVICE_FAMILY: "1,2,3,7"
+
+schemes:
+  Example:
+    build:
+      targets:
+        Example: all
+  ExampleWatch:
+    build:
+      targets:
+        ExampleWatch: all
+  FyreMapKitTests:
+    build:
+      targets:
+        TestHost: [test]
+        FyreMapKitTests: [test]
+    test:
+      config: Debug
+      targets:
+        - FyreMapKitTests

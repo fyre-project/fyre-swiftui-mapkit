@@ -15,6 +15,8 @@ let package = Package(
     platforms: [.iOS(.v26), .macOS(.v26), .tvOS(.v26), .watchOS(.v26), .visionOS(.v26)],
     products: [
         .library(name: "ExamplePages", targets: ["ExamplePages"]),
+        // What the tests of the Xcode project link. The project itself cannot ask for `FYRE_SWIFTUI`.
+        .library(name: "TestLibraries", targets: ["TestLibraries"]),
     ],
     dependencies: [.package(name: "fyre-swiftui-mapkit", path: ".."), client],
     targets: [
@@ -26,6 +28,16 @@ let package = Package(
                 .product(name: "FyreSwiftUI", package: "fyre-swiftui"),
             ],
             resources: [.copy("Pages")]
+        ),
+        .target(
+            name: "TestLibraries",
+            dependencies: [
+                .product(name: "FyreMapKit", package: "fyre-swiftui-mapkit"),
+                .product(name: "FyreBridge", package: "fyre-swiftui"),
+                .product(name: "FyreCraneMock", package: "fyre-swiftui"),
+                .product(name: "FyreSwiftUI", package: "fyre-swiftui"),
+                .product(name: "FyreTestSupport", package: "fyre-swiftui"),
+            ]
         ),
     ]
 )
