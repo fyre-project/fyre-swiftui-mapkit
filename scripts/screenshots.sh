@@ -4,10 +4,9 @@
 #   ./scripts/screenshots.sh                 Build the app, and take all pictures
 #   ./scripts/screenshots.sh build           Only build the app for all simulators
 #   ./scripts/screenshots.sh take iphone     Take the pictures of one device: iphone, ipad, tv, watch or vision
-#   ./scripts/screenshots.sh mac             Show a small window on this Mac for five seconds, and take its pictures
 #
-# Every device is a simulator of its own, "Fyre pictures …", without a window. The script makes it if it is not there. The Mac is not one of "all pictures",
-# because its window is visible: the system draws nothing of a hidden one, and what the tests draw of it has no balloons.
+# Every device is a simulator of its own, "Fyre pictures …", without a window. The script makes it if it is not there. There is no picture of a Mac:
+# in a window that nobody sees, a map has no balloons.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -91,20 +90,11 @@ take() {
   done
 }
 
-mac() {
-  work="$(mktemp -d)"
-  trap 'rm -rf "$work"' EXIT
-  FYRE_WINDOW=visible FYRE_PICTURES="$work" swift test --filter PictureTests
-  save "$work/${PAGES[0]}-4.png" "${PAGES[0]}-mac" 1200
-  save "$work/${PAGES[0]}-dark-4.png" "${PAGES[0]}-mac-dark" 1200
-}
-
 case "${1:-all}" in
   build) build ;;
   take) take "$2" ;;
-  mac) mac ;;
   all)
     build
     for device in iphone ipad tv watch vision; do "$0" take "$device"; done ;;
-  *) sed -n '2,8p' "$0"; exit 1 ;;
+  *) sed -n '2,7p' "$0"; exit 1 ;;
 esac

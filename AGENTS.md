@@ -19,6 +19,5 @@ swift test                                    # Run the tests on a Mac, with the
 FYRE_SWIFTUI=../fyre-swiftui swift test       # The same with a client on this computer
 ./scripts/lint.sh                             # Check the code with SwiftLint. --fix repairs most of it
 ./scripts/screenshots.sh                      # Take the pictures of the README again, in simulators
-./scripts/screenshots.sh mac                  # The one of the Mac. A small window is visible for five seconds
 ./scripts/xcode-project.sh                    # Make the Xcode project of the example app again, after a change in Example/project.yml
 ```
