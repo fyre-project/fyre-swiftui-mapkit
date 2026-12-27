@@ -1,0 +1,12 @@
+<Map initialPosition="region" initialPosition:latitude="48.8570" initialPosition:longitude="2.3550" initialPosition:latitudeDelta="0.014" initialPosition:longitudeDelta="0.036"
+     style="mapStyle(.standard(pointsOfInterest: .excludingAll)).safeAreaInset(edge: .bottom, content: :status)">
+    <Marker latitude="48.8532" longitude="2.3691" systemImage="building.2.fill" style="tint(.gray)">Depot</Marker>
+    <Marker latitude="48.8573" longitude="2.3516" systemImage="shippingbox.fill" style="tint(.orange)">Your parcel</Marker>
+    <Marker latitude="48.8608" longitude="2.3410" systemImage="flag.checkered" style="tint(.green)">Pick-up point</Marker>
+    <MapPolyline coordinates="[[48.8532, 2.3691], [48.8552, 2.3609], [48.8558, 2.3570], [48.8573, 2.3516]]" style="stroke(.orange, lineWidth: 5)" />
+
+    <VStack template="status" style="padding().background(.regularMaterial, in: .rect(cornerRadius: 20)).padding()">
+        <Text style="font(.headline)">On its way</Text>
+        <Text style="font(.subheadline).foregroundStyle(.secondary)">Arrives today at 14:20</Text>
+    </VStack>
+</Map>

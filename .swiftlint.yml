@@ -2,6 +2,7 @@
 included:
   - Sources
   - Tests
+  - Example
   - Package.swift
 disabled_rules:
   # How long a line, a name, a function or a file may be is for the author and the reviewer to judge.

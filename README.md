@@ -12,6 +12,36 @@ An add-on for [Fyre SwiftUI](https://github.com/fyre-project/fyre-swiftui) that 
 
 A page can use the `<Map>` of MapKit then, with its markers, annotations, lines and controls, on iPhone, iPad, Mac, Apple TV, Apple Watch and Apple Vision Pro.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/delivery-iphone-dark.jpg" />
+    <img alt="The way of a parcel on a map, on an iPhone" src="docs/images/delivery-iphone.jpg" width="18%" />
+  </picture>
+  <img alt="The way of a parcel on a map, on an iPad" src="docs/images/delivery-ipad.jpg" width="27%" />
+  <img alt="The way of a parcel on a map, on an Apple Watch" src="docs/images/delivery-watch.jpg" width="33%" />
+</p>
+<p align="center">
+  <img alt="The way of a parcel on a map, on an Apple TV" src="docs/images/delivery-tv.jpg" width="49%" />
+  <img alt="The way of a parcel on a map, on an Apple Vision Pro" src="docs/images/delivery-vision.jpg" width="49%" />
+</p>
+
+One page draws all of these, with the views of each system:
+
+```vml
+<Map initialPosition="region" initialPosition:latitude="48.8570" initialPosition:longitude="2.3550" initialPosition:latitudeDelta="0.014" initialPosition:longitudeDelta="0.036"
+     style="mapStyle(.standard(pointsOfInterest: .excludingAll)).safeAreaInset(edge: .bottom, content: :status)">
+    <Marker latitude="48.8532" longitude="2.3691" systemImage="building.2.fill" style="tint(.gray)">Depot</Marker>
+    <Marker latitude="48.8573" longitude="2.3516" systemImage="shippingbox.fill" style="tint(.orange)">Your parcel</Marker>
+    <Marker latitude="48.8608" longitude="2.3410" systemImage="flag.checkered" style="tint(.green)">Pick-up point</Marker>
+    <MapPolyline coordinates="[[48.8532, 2.3691], [48.8552, 2.3609], [48.8558, 2.3570], [48.8573, 2.3516]]" style="stroke(.orange, lineWidth: 5)" />
+
+    <VStack template="status" style="padding().background(.regularMaterial, in: .rect(cornerRadius: 20)).padding()">
+        <Text style="font(.headline)">On its way</Text>
+        <Text style="font(.subheadline).foregroundStyle(.secondary)">Arrives today at 14:20</Text>
+    </VStack>
+</Map>
+```
+
 ## Quick Start
 
 You need an app that already shows its pages with Fyre SwiftUI. Its [Quick Start](https://github.com/fyre-project/fyre-swiftui#quick-start) makes one.
@@ -56,9 +86,21 @@ They have the modifiers of MapKit: `tint`, `foregroundStyle`, `stroke`, `strokeS
 Without anything, a map shows all that stands on it. `initialPosition` says where it begins, and with `position` the page can also move it later. Until then, the user moves it freely.
 
 ```vml
-<Map position="camera" position:latitude="52.52" position:longitude="13.40" position:distance="900" position:pitch="60"
-     style="onMapCameraChange(perform: moved)" />
+<Map position="camera" position:latitude="48.8600" position:longitude="2.2920" position:distance="1500" position:heading="135" position:pitch="60"
+     style="mapStyle(.standard(elevation: .realistic, pointsOfInterest: .excludingAll))">
+    <Marker latitude="48.8621" longitude="2.2885" monogram="1" style="tint(.indigo)">Trocadéro</Marker>
+    <Marker latitude="48.8584" longitude="2.2945" monogram="2" style="tint(.indigo)">Eiffel Tower</Marker>
+    <MapPolyline coordinates="[[48.8621, 2.2885], [48.8606, 2.2910], [48.8592, 2.2932], [48.8584, 2.2945]]"
+        style="stroke(.indigo, style: StrokeStyle(lineWidth: 6, lineCap: .round, lineJoin: .round))" />
+</Map>
 ```
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/walk-iphone-dark.jpg" />
+    <img alt="A map of a city, seen from the side" src="docs/images/walk-iphone.jpg" width="30%" />
+  </picture>
+</p>
 
 | `position` | Its parts |
 | --- | --- |
