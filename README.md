@@ -117,7 +117,7 @@ Without anything, a map shows all that stands on it. `initialPosition` says wher
 
 ## What the User Chooses
 
-With `selection`, or with `value`, the user can choose what has a `tag`. Such a map is a form control, as a `<List>` with a `selection` is. The page hears `change`, and writes the tag into the attribute if it agrees:
+With `selection`, the user can choose what has a `tag`. Such a map is a form control, as a `<List>` with a `selection` is, and `value` is an alias of `selection`. The page hears `change`, and writes the tag into the attribute if it agrees:
 
 ```vml
 <Map selection="shop">
