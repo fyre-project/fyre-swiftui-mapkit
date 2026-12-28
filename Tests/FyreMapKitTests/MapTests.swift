@@ -207,13 +207,25 @@ struct MapTests {
         <Map selection=""><Marker latitude="52.52" longitude="13.4" tag="a">A</Marker><Marker latitude="48.14" longitude="11.58" tag="b">B</Marker></Map>
         """)
         host.onInput { _, _, event in
-            if case .editControl(_, .selection(let values), _, _, _) = event { chosen.withLock { $0.append(values) } }
+            // Only a final edit sends `change` to the page.
+            if case .editControl(_, .selection(let values), _, true, _) = event { chosen.withLock { $0.append(values) } }
         }
         let window = HostedWindow(FyreView(session: session), size: Self.size)
         #expect(await waitUntil { map(in: window)?.annotations.count == 2 })
         let shown = try #require(map(in: window))
         shown.selectAnnotation(try #require(shown.annotations.first { ($0.title ?? nil) == "B" }), animated: false)
         #expect(await waitUntil { chosen.withLock(\.last) == ["b"] }, "\(chosen.withLock(\.self))")
+        window.close()
+        await engine.shutdown()
+    }
+
+    @Test("`value` chooses as `selection` does")
+    func value() async throws {
+        let (_, engine, session) = try await open("""
+        <Map value="b"><Marker latitude="52.52" longitude="13.4" tag="a">A</Marker><Marker latitude="48.14" longitude="11.58" tag="b">B</Marker></Map>
+        """)
+        let window = HostedWindow(FyreView(session: session), size: Self.size)
+        #expect(await waitUntil { map(in: window)?.selectedAnnotations.compactMap { $0.title ?? nil } == ["B"] })
         window.close()
         await engine.shutdown()
     }
