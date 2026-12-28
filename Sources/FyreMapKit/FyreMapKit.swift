@@ -22,10 +22,8 @@ extension FyreElementRegistry {
     ///
     /// A page can find out from a map where the user is. So a map only shows that if your app also has `FyreLocation`.
     public func registerMaps() {
-        // As with a `<List>`, the engine reads the selection, and the page hears `change`.
-        registerView("Map", descriptor: FyreElementDescriptor(
-            formRole: .control, formRoleAttributes: ["selection"], controlStateSchema: .selection, valueAttributes: ["selection"]
-        )) { MapView(node: $0) }
+        // As a `<List>`, a map with a `selection` is a form control.
+        registerFormControl("Map", .selection, valueAlias: "selection", onlyWithValue: true) { MapView(control: $0) }
         registerMapContent()
         registerMapContentModifiers()
         registerMapControls()
@@ -35,7 +33,8 @@ extension FyreElementRegistry {
 
 /// `<Map>` with the arguments of `Map(position:bounds:interactionModes:selection:scope:content:)`.
 private struct MapView: View {
-    let node: FyreNode
+    let control: FyreFormControl<[String]>
+    private var node: FyreNode { control.node }
     @Environment(\.fyreContext) private var page
     @Environment(\.mapScopes) private var scopes
     /// Where the user has moved the map, until the page writes another `position`. It can follow the user, but the map only gets what it may show.
@@ -64,7 +63,7 @@ private struct MapView: View {
         let bounds = node.cameraBounds(in: page)
         let modes = node.interactionModes(in: page) ?? .all
         let scope = node.attributeValue(for: "scope").flatMap { scopes[$0] }
-        if node.attributeValue(for: "selection") != nil {
+        if (node.attributeValue(for: "value") ?? node.attributeValue(for: "selection")) != nil {
             Map(position: position, bounds: bounds, interactionModes: modes, selection: selection, scope: scope) {
                 ForEach(content) { $0.content }
             }
@@ -75,8 +74,8 @@ private struct MapView: View {
 
     /// The `tag` of what is chosen. Only the page changes it.
     private var selection: Binding<String?> {
-        let chosen: String? = if case .selection(let values) = node.controlState { values.first } else { nil }
-        return Binding { chosen } set: { page.editControl(node.id, state: .selection(values: $0.map { [$0] } ?? [])) }
+        let chosen = control.value.first
+        return Binding { chosen } set: { control.change(to: $0.map { [$0] } ?? []) }
     }
 }
 
